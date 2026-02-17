@@ -1,0 +1,295 @@
+/* 1. General Page Layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #abbbd3;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgb(242, 246, 252);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    height: 100vh;
+}
+
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+#input-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #ddd; 
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+
+#emailInput, #addressInput, #phoneInput, #addBtn {
+    grid-column: span 3;
+}
+
+
+#phoneError {
+    grid-column: span 3; 
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: -8px; 
+    margin-bottom: 10px;
+    display: none; 
+    font-weight: 600;
+}
+#addBtn {
+  
+    grid-column: span 3;      
+    justify-self: right;     
+    width: 150px;            
+    padding: 12px 0;        
+    background: #615ac0;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: background 0.3s, transform 0.1s;
+    margin-top: 10px;       
+}
+
+#addBtn:hover {
+    background: #0056b3;
+}
+
+#addBtn:active {
+    transform: scale(0.98);
+}
+
+/* 3. Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th { 
+    background-color: #f8f9fa;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+}
+
+/* 4. Action Buttons */
+.edit { 
+    background: #ffc107; 
+    color: #212529;
+    border: none; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    transition: opacity 0.2s;
+}
+
+.delete { 
+    background: #dc3545; 
+    color: white; 
+    border: none; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin-left: 5px; 
+    transition: opacity 0.2s;
+}
+
+.edit:hover, .delete:hover {
+    opacity: 0.8;
+}
+
+/* 5. Modal Styling */
+.modal-overlay {
+    display: none; /* Controlled by JS */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.btn-cancel, .btn-confirm {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-confirm {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-confirm:hover {
+    background: #dc2626;
+}
+
+/* 6. Mobile Responsiveness */
+@media (max-width: 768px) {
+    #input-container {
+        grid-template-columns: 1fr;
+    }
+    #emailInput, #addressInput, #phoneInput, #addBtn {
+        grid-column: span 1;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Calculator Toggle Button */
+#calcToggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 3000;
+}
+
+/* Calculator Container */
+.calc-container {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    width: 260px;
+    background: #333;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 3000;
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    margin-bottom: 10px;
+}
+
+#calcDisplay {
+    width: 100%;
+    height: 40px;
+    text-align: right;
+    margin-bottom: 10px;
+    font-size: 20px;
+    background: #eee;
+    border: none;
+    padding: 5px;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.calc-buttons button {
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.edit-modal-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-modal-inputs input {
+    width: 100%;
+    box-sizing: border-box; /* Ensures padding doesn't push input out of box */
+}
+
+.btn-clear { background: #dc3545; color: white; }
+.btn-equal { background: #28a745; color: white; grid-row: span 2; }
+
+.error-banner {
+    display: none; /* Hidden by default */
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+}
